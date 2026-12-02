@@ -43,4 +43,23 @@ data = [
         "vmid" : u'149',
     }
 },
+{
+    # Per-VM log forwarded by the syslog relay. The VM ID is in the log path.
+    "raw": "<134>1 2026-11-30T17:58:54.238780+01:00 one10 opennebula: - opennebula: /var/log/one/999999.log Mon Nov 30 17:58:54 2026 [Z0][VMM][I]: test hydra-ops",
+    "expected": {
+        "vmid" : 999999,
+        "zone" : "Z0",
+        "component" : "VMM",
+        "level" : "I",
+        "opennebula_message" : "test hydra-ops",
+    }
+},
+{
+    # Per-VM log without the [Z0][...][...] prefix.
+    "raw": "<134>1 2026-11-30T17:58:54.238780+01:00 one10 opennebula: - opennebula: /var/log/one/42.log message sans crochets",
+    "expected": {
+        "vmid" : 42,
+        "opennebula_message" : "message sans crochets",
+    }
+},
 ]

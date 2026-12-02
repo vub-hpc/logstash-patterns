@@ -4,5 +4,11 @@ OPENNEBULA_ONED_VM_STATUS \[VM %{INT:vmid:int}\].*?\[%{WORD:level}\]: .*? state 
 OPENNEBULA_SCHED_STATUS .*?\[%{WORD:level}\]: .*? VM %{INT:vmid:int} .*? host %{INT:hostid:int} .*? datastore %{INT:datastoreid:int}
 OPENNEBULA_ONED_GENERIC_VM \[VM %{INT:vmid:int}\].*?\[%{WORD:level}\]: .*?
 
+# Per-VM logs: the VM ID is not in the message, only in the log file name.
+# one10 sends a standard syslog tag (opennebula) and prefixes the message
+# with the VM log path; the relay rewrites it as:
+#   opennebula: - opennebula: /var/log/one/<vmid>.log <message>
+OPENNEBULA_VM_LOG /var/log/one/%{INT:vmid:int}\.log (?:.*?\[%{WORD:zone}\]\[%{WORD:component}\]\[%{WORD:level}\]: )?%{GREEDYDATA:opennebula_message}
 
-OPENNEBULA_MSG (?:%{OPENNEBULA_ONED_MONITOR_VM}|%{OPENNEBULA_ONED_VM_STATUS}|%{OPENNEBULA_ONED_MONITOR_HYP}|%{OPENNEBULA_SCHED_STATUS}|%{OPENNEBULA_ONED_GENERIC_VM})
+
+OPENNEBULA_MSG (?:%{OPENNEBULA_VM_LOG}|%{OPENNEBULA_ONED_MONITOR_VM}|%{OPENNEBULA_ONED_VM_STATUS}|%{OPENNEBULA_ONED_MONITOR_HYP}|%{OPENNEBULA_SCHED_STATUS}|%{OPENNEBULA_ONED_GENERIC_VM})
