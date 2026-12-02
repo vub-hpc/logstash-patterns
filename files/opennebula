@@ -8,7 +8,7 @@ OPENNEBULA_ONED_GENERIC_VM \[VM %{INT:vmid:int}\].*?\[%{WORD:level}\]: .*?
 # one10 sends a standard syslog tag (opennebula) and prefixes the message
 # with the VM log path; the relay rewrites it as:
 #   opennebula: - opennebula: /var/log/one/<vmid>.log <message>
-OPENNEBULA_VM_LOG /var/log/one/%{INT:vmid:int}\.log (?:.*?\[%{WORD:zone}\]\[%{WORD:component}\]\[%{WORD:level}\]: )?%{GREEDYDATA:opennebula_message}
+OPENNEBULA_VM_LOG .*?/var/log/one/%{INT:vmid:int}[.]log (?:.*?\[%{WORD:zone}\]\[%{WORD:component}\]\[%{WORD:level}\]: )?%{GREEDYDATA:opennebula_message}
 
 
 OPENNEBULA_MSG (?:%{OPENNEBULA_VM_LOG}|%{OPENNEBULA_ONED_MONITOR_VM}|%{OPENNEBULA_ONED_VM_STATUS}|%{OPENNEBULA_ONED_MONITOR_HYP}|%{OPENNEBULA_SCHED_STATUS}|%{OPENNEBULA_ONED_GENERIC_VM})
